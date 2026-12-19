@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Data and models stay out of git
+data/
+models/
+*.parquet
+*.duckdb
+*.safetensors
+*.gguf
+
+# Secrets and local settings
+.env
+.claude/settings.local.json
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
