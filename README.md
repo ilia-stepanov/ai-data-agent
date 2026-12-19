@@ -152,6 +152,7 @@ Then start with [Iteration 000](iterations/phase-0-llm-inference/000-setup-and-f
 
 ```
 ai-data-agent/
+├── CLAUDE.md          # rules for AI agents: write so anyone can follow
 ├── ROADMAP.md         # every iteration, described
 ├── iterations/        # learning material, grouped by phase
 ├── src/ai_data_agent/ # the product's code (grows each iteration)

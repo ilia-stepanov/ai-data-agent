@@ -16,6 +16,8 @@ All key terms from every iteration are collected in the [glossary](../docs/gloss
 
 Every quiz has 10 questions with answers A to D. All answers, with explanations, are in one section at the end of each quiz. The theory contains what you need to answer both quizzes.
 
+**Everything is written in plain English, for someone with no background.** Every term is explained the first time it appears in each file, with an example. If something is still unclear, that is a bug in the material: fix it. The full writing rules are in [CLAUDE.md](../CLAUDE.md).
+
 ## The four kinds of iteration
 
 | Type | What you do in the work step |
