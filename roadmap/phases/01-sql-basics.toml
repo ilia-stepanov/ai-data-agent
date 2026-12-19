@@ -1,0 +1,90 @@
+[phase]
+id = "01"
+slug = "sql-basics"
+title = "The shop's database"
+track = "DE"
+stage = 1
+story = """
+Orbit, our made-up company, runs an online shop. Every order, customer and payment is stored in a database. In this phase you start that database, load real shop data into it, and learn to ask it questions in SQL, the language that almost every data interview begins with. You also learn the rules that keep a database correct when many people use it at once.
+"""
+outcome = "The shop's data in PostgreSQL on your server, and you can answer everyday business questions with SQL without falling into the classic traps."
+
+[[iteration]]
+title = "Meet the data: load the shop into Postgres"
+type = "Build"
+do = "Start a PostgreSQL database in a container (a sealed box that holds a program and everything it needs). Download real orders from an online marketplace and load them into tables."
+terms = "database, table, row, column, primary key, foreign key, CSV, Docker, container, Docker Compose"
+ask = "How do you set up a development environment that works the same on every machine?"
+bank = "DE 184 334"
+
+[[iteration]]
+title = "SELECT and the order of execution"
+type = "Build"
+do = "Write your first queries: pick columns, filter rows, group them and count. Learn the order in which a database really runs the parts of a query, which explains most beginner errors."
+terms = "SELECT, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT, aggregate function, COUNT, logical order of execution"
+ask = "What is the difference between WHERE and HAVING?"
+bank = "DE 8 17 34 69"
+
+[[iteration]]
+title = "Joins and their traps"
+type = "Build"
+do = "Combine tables: orders with customers, orders with their items. Then cause the two classic accidents on purpose: a join that returns more rows than expected, and revenue that doubles."
+terms = "INNER JOIN, LEFT JOIN, FULL JOIN, CROSS JOIN, self-join, join key, fan-out, UNION and UNION ALL, INTERSECT, EXCEPT"
+ask = "After a join, total revenue doubled. What happened, and how do you fix it?"
+bank = "DE 7 9 25 32; ML 457"
+
+[[iteration]]
+title = "NULL: the value that is not there"
+type = "Build"
+do = "A missing value behaves strangely: it is not equal to anything, not even to itself. See how it silently changes counts, joins and filters, and find rows with no match in three different ways."
+terms = "NULL, three-valued logic, IS NULL, COALESCE, NOT IN, NOT EXISTS, anti-join"
+ask = "Find the customers who never placed an order, in three ways. Which way breaks when there are NULLs?"
+bank = "DE 10 18"
+
+[[iteration]]
+title = "Keys and normal forms"
+type = "Foundations"
+do = "Why is the shop's data split into many tables instead of one big sheet? Take a messy sheet, find where it repeats itself, and split it step by step until each fact is stored once."
+terms = "primary key, foreign key, normalization, first, second and third normal form, redundancy, update anomaly, denormalization, entity-relationship diagram"
+ask = "Explain the first three normal forms. When would you break them on purpose?"
+bank = "DE 50"
+
+[[iteration]]
+title = "Transactions and isolation"
+type = "Lab"
+do = "Open two connections to the database and make them step on each other: one reads while the other writes. See what can go wrong, and how the database's safety levels prevent it."
+terms = "transaction, ACID, commit, rollback, isolation level, dirty read, non-repeatable read, phantom read, lock, deadlock, MVCC"
+ask = "Explain the isolation levels. What can go wrong at each one?"
+bank = "DE 49 67"
+
+[[iteration]]
+title = "Indexes and query plans"
+type = "Lab"
+do = "Make a slow query fast. Ask the database how it plans to run a query, add an index (like the index at the back of a book), and read the plan again to see what changed."
+terms = "index, B-tree, covering index, sequential scan, index scan, EXPLAIN, EXPLAIN ANALYZE, selectivity, query plan"
+ask = "A query is slow. How do you find out why?"
+bank = "DE 16 36"
+
+[[iteration]]
+title = "CTEs, subqueries and views"
+type = "Build"
+do = "Break one long query into named steps that read from top to bottom. Use a step that calls itself to walk a tree of product categories. Save a query as a view so others can reuse it."
+terms = "subquery, correlated subquery, CTE, recursive CTE, temporary table, view, materialized view, stored procedure, user-defined function"
+ask = "When do you use a CTE, a subquery, a temporary table or a view?"
+bank = "DE 19 42 60 65"
+
+[[iteration]]
+title = "Drill: count things with Python"
+type = "Drill"
+do = "The most common Python interview task for data engineers: read a log file, count things with a dictionary, and find the top ten. Solve it against the clock and say how the running time grows with the input."
+terms = "dictionary, hash map, Counter, heap, top-K, Big-O notation, time and space complexity"
+ask = "Parse this log file and return the ten most frequent IP addresses. What is the complexity?"
+bank = "DE 146 147 150 160; AI 411 414 444; ML 6 9 65"
+
+[[iteration]]
+title = "Review: SQL basics"
+type = "Review"
+do = "A quiz on the whole phase and a timed mock round: three SQL questions in fifteen minutes, explained out loud. Then prepare your answer to 'why do you want to work here?'."
+terms = "thinking out loud, clarifying question, edge case"
+ask = "Why do you want to work at this company?"
+bank = "DE 130; AI 452; ML 481"

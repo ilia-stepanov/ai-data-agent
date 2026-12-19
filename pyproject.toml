@@ -1,7 +1,7 @@
 [project]
 name = "ai-data-agent"
 version = "0.1.0"
-description = "A data analyst agent on a local LLM: built in 30-minute iterations to learn AI and data engineering."
+description = "A data platform and an AI assistant on local GPUs, built in 30-minute iterations to learn data engineering and AI engineering."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
