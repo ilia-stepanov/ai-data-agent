@@ -1,4 +1,4 @@
-# Quiz before: Iteration 00
+# Quiz before: Iteration 000
 
 Answer from what you know now. Write down all 10 answers first, then check them in the Answers section at the end.
 
@@ -121,8 +121,8 @@ Check these only after you have answered every question.
 
 **9. B.** Pascal is 6.x, Volta 7.0, Turing 7.5, Ampere 8.x, Hopper 9.0. Libraries list the capabilities they support, so this number tells you whether a library will run on your GPU.
 
-**10. A.** Without sampling, the model always takes the highest-probability token, so the same prompt gives the same answer. Sampling (with temperature) adds randomness. Iteration 01 covers this.
+**10. A.** Without sampling, the model always takes the highest-probability token, so the same prompt gives the same answer. Sampling (with temperature) adds randomness. Iteration 001 covers this.
 
 ---
 
-**Score: ___ / 10.** Write it in the [progress table](../README.md#progress).
+**Score: ___ / 10.** Write it in the [progress table](../../README.md#progress).

@@ -1,4 +1,4 @@
-# Quiz after: Iteration 00
+# Quiz after: Iteration 000
 
 These questions are about what you just built and measured.
 
@@ -100,4 +100,4 @@ Check these only after you have answered every question.
 
 ---
 
-**Score: ___ / 10.** Write it in the [progress table](../README.md#progress) next to your quiz-before score.
+**Score: ___ / 10.** Write it in the [progress table](../../README.md#progress) next to your quiz-before score.

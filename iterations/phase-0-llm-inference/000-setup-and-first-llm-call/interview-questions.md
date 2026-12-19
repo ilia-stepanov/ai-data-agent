@@ -1,4 +1,4 @@
-# Interview questions: Iteration 00
+# Interview questions: Iteration 000
 
 After this iteration you can answer these. Pick two, say your answer out loud in under 2 minutes, then compare with the model answers at the end.
 

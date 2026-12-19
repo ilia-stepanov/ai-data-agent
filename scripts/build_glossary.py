@@ -13,8 +13,8 @@ ROW = re.compile(r"^\| \*\*(.+?)\*\* \| (.+?) \|$", re.MULTILINE)
 def main() -> None:
     terms = []
     seen = set()
-    for theory in sorted(ROOT.glob("iterations/*/theory.md")):
-        folder = theory.parent.name
+    for theory in sorted(ROOT.glob("iterations/*/*/theory.md")):
+        folder = theory.parent.relative_to(ROOT / "iterations").as_posix()
         section = theory.read_text().split("## Key terms", 1)[-1].split("\n## ", 1)[0]
         for term, meaning in ROW.findall(section):
             if term.lower() not in seen:  # a term is listed under the iteration that introduces it
@@ -35,7 +35,7 @@ def main() -> None:
     ]
     for term, meaning, folder in sorted(terms, key=lambda t: t[0].lower()):
         lines.append(
-            f"| **{term}** | {meaning} | [{folder[:2]}](../iterations/{folder}/theory.md) |"
+            f"| **{term}** | {meaning} | [{folder.split('/')[-1][:3]}](../iterations/{folder}/theory.md) |"
         )
 
     (ROOT / "docs" / "glossary.md").write_text("\n".join(lines) + "\n")

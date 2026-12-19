@@ -1,4 +1,4 @@
-# Iteration 00: Setup and first LLM call
+# Iteration 000: Setup and first LLM call
 
 **Goal:** get a working Python environment on the GPU server, measure the GPUs, and get a first answer from a local LLM.
 
@@ -25,7 +25,7 @@ cd ~/ai-data-agent
 uv sync
 ```
 
-`uv` reads [`pyproject.toml`](../../pyproject.toml), installs Python 3.12 and every package, and pins the exact versions in `uv.lock`.
+`uv` reads [`pyproject.toml`](../../../pyproject.toml), installs Python 3.12 and every package, and pins the exact versions in `uv.lock`.
 
 Look at the `[tool.uv.sources]` section in `pyproject.toml`. It forces PyTorch to come from the **CUDA 12.6** build. The V100 is a Volta GPU (compute capability 7.0), and newer CUDA 13 builds no longer include code for it.
 
@@ -35,7 +35,7 @@ Look at the `[tool.uv.sources]` section in `pyproject.toml`. It forces PyTorch t
 uv run python scripts/check_gpu.py
 ```
 
-Read [`scripts/check_gpu.py`](../../scripts/check_gpu.py). It lists the GPUs, then times a large matrix multiply in fp32 and in fp16.
+Read [`scripts/check_gpu.py`](../../../scripts/check_gpu.py). It lists the GPUs, then times a large matrix multiply in fp32 and in fp16.
 
 Expected result on the V100:
 
@@ -54,7 +54,7 @@ CUDA_VISIBLE_DEVICES=0 uv run python scripts/hello_llm.py
 
 `CUDA_VISIBLE_DEVICES=0` lets the script see only GPU 0, so the other seven stay free.
 
-Read [`scripts/hello_llm.py`](../../scripts/hello_llm.py). It:
+Read [`scripts/hello_llm.py`](../../../scripts/hello_llm.py). It:
 
 1. Loads the tokenizer and the model weights in **fp16**. The weights are stored in bf16, but the V100 has no bf16 hardware.
 2. Wraps the question in the model's **chat template**: the special tokens that mark who is speaking.
@@ -92,7 +92,7 @@ To make each new token, the GPU reads **all** 16 GB of weights from memory. The 
 
 > 900 GB/s ÷ 16 GB ≈ 56 tokens/s, the best case for one request
 
-We got about 9. The `transformers` `generate()` loop is simple, not fast. In [Iteration 02](../README.md) we serve the model with an inference engine and get much closer to the limit.
+We got about 9. The `transformers` `generate()` loop is simple, not fast. In Iterations 005 and 006 we serve the model with a real inference engine and get much closer to the limit.
 
 This is the key idea of LLM inference: **generating tokens is limited by memory bandwidth, not by compute.**
 
@@ -100,7 +100,7 @@ This is the key idea of LLM inference: **generating tokens is limited by memory 
 
 ```bash
 git add -A
-git commit -m "Iteration 00: environment, GPU check, first LLM call"
+git commit -m "Iteration 000: environment, GPU check, first LLM call"
 git push
 ```
 
@@ -110,4 +110,4 @@ git push
 - A GPU benchmark script
 - A first local LLM call, with its memory use and speed measured
 
-**Next:** [Iteration 01, Tokens and generation](../README.md)
+**Next:** [Iteration 001, Tokens and generation](../001-tokens-and-generation/)

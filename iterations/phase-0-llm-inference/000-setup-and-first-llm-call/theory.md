@@ -1,4 +1,4 @@
-# Theory: Iteration 00
+# Theory: Iteration 000
 
 What you need to know about GPUs, memory and precision to run an LLM.
 
@@ -87,7 +87,7 @@ Ways to go faster:
 
 ## 6. A first look at tokens and chat models
 
-Iteration 01 goes deeper. For now:
+Iteration 001 goes deeper. For now:
 
 - **Token:** a piece of text, often part of a word, that the model reads and writes as one unit. In English one token is about ¾ of a word. A **tokenizer** converts text to token IDs and back. It is an ordinary algorithm, so it runs on the CPU.
 - **Chat template:** a chat model was trained on one exact format with **special tokens** that mark who is speaking (`<|im_start|>user ... <|im_end|>`). `tokenizer.apply_chat_template()` builds that format from a list of messages. If you skip it, the model is likely to just continue your text instead of answering it.

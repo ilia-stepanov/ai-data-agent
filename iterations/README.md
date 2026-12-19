@@ -1,6 +1,6 @@
 # Iterations
 
-The project grows in **30-minute iterations**. Each one adds one working piece to the agent and teaches the theory behind it.
+The project grows in **30-minute iterations**, grouped into folders by phase. The [roadmap](../ROADMAP.md) describes all 112 of them.
 
 All key terms from every iteration are collected in the [glossary](../docs/glossary.md), for interview revision.
 
@@ -10,41 +10,41 @@ All key terms from every iteration are collected in the [glossary](../docs/gloss
 |---|---|---|
 | 0–5 | **Quiz before.** Answer from what you already know. Write your answers down, then check them. | `quiz-before.md` |
 | 5–10 | **Theory.** Read the concepts and key terms, focusing on the questions you got wrong. | `theory.md` |
-| 10–20 | **Build.** Follow the steps, run the code, read it line by line. | `README.md` |
-| 20–25 | **Quiz after.** About what you just built and saw. | `quiz-after.md` |
-| 25–30 | **Interview practice.** Answer two questions out loud, then compare with the model answer. | `interview-questions.md` |
+| 10–20 | **Work.** Follow the steps, run the code, read it line by line. | `README.md` |
+| 20–25 | **Quiz after.** About what you just did and saw. | `quiz-after.md` |
+| 25–30 | **Interview practice.** Answer two questions out loud, then compare with the model answers. | `interview-questions.md` |
 
-Every quiz has 10 questions with answers A to D. All answers, with explanations, are in one section at the end of each quiz.
+Every quiz has 10 questions with answers A to D. All answers, with explanations, are in one section at the end of each quiz. The theory contains what you need to answer both quizzes.
 
-Record both scores in the table below. The gap between them is what you learned.
+## The four kinds of iteration
+
+| Type | What you do in the work step |
+|---|---|
+| **Build** | Add one working piece to the product |
+| **Lab** | Run an experiment, compare the options, and record a decision in [docs/decisions/](../docs/decisions/) |
+| **Foundations** | Build a concept from scratch to understand it. The code lives in `labs/`, not in the product |
+| **Review** | Do a system-design exercise or a mock interview. Both quizzes are cumulative |
 
 ## Progress
 
-| # | Iteration | Topic | Before | After | Done |
-|---|---|---|---|---|---|
-| 00 | [Setup and first LLM call](00-setup-and-first-llm-call/) | GPUs, VRAM, precision, tokens | /10 | /10 | ☐ |
-| 01 | Tokens and generation | Tokenizers, sampling, chat templates | | | ☐ |
-| 02 | Serve the LLM as an API | OpenAI-compatible server, vLLM vs llama.cpp | | | ☐ |
-| 03 | LLM client module | Config, retries, typed responses | | | ☐ |
-| 04 | First tool | Function calling, JSON schemas | | | ☐ |
-| 05 | The agent loop | ReAct, stop conditions, by hand with no framework | | | ☐ |
-| 06 | Get the data | Ingestion, Parquet, idempotent downloads | | | ☐ |
-| 07 | DuckDB warehouse | Columnar storage, SQL, window functions | | | ☐ |
-| 08 | SQL tool | Text-to-SQL, read-only safety | | | ☐ |
-| 09 | Data modeling | dbt, star schema, facts and dimensions | | | ☐ |
-| 10 | Data quality | Tests, contracts, failing loudly | | | ☐ |
-| 11 | Orchestration | Dagster or Airflow, scheduling, backfills | | | ☐ |
-| 12 | Embeddings | Vector similarity, embedding models | | | ☐ |
-| 13 | Vector store | Qdrant or pgvector, indexes (HNSW) | | | ☐ |
-| 14 | RAG tool | Chunking, hybrid search, reranking | | | ☐ |
-| 15 | Eval set | Golden questions, what to measure | | | ☐ |
-| 16 | Eval runner | Scoring, LLM-as-judge | | | ☐ |
-| 17 | Tracing | Observability with Langfuse or Phoenix | | | ☐ |
-| 18 | API service | FastAPI, streaming responses | | | ☐ |
-| 19 | Docker | Images, docker compose | | | ☐ |
-| 20 | CI | GitHub Actions, tests, linting | | | ☐ |
-| 21 | UI | Streamlit chat front end | | | ☐ |
-| 22 | Serving benchmark | Latency, throughput, batching | | | ☐ |
-| 23 | Fine-tuning | LoRA on text-to-SQL, compare with the base model | | | ☐ |
+Add a row when you finish an iteration. The gap between the two scores is what you learned.
 
-The list after Iteration 00 is a plan, and it will change as we go.
+| # | Iteration | Type | Before | After | Date |
+|---|---|---|---|---|---|
+| 000 | [Setup and first LLM call](phase-0-llm-inference/000-setup-and-first-llm-call/) | Build | /10 | /10 | |
+| 001 | [Tokens and generation](phase-0-llm-inference/001-tokens-and-generation/) | Lab | /10 | /10 | |
+
+## Phases
+
+| Phase | Folder | Iterations |
+|---|---|---|
+| 0 | [phase-0-llm-inference](phase-0-llm-inference/) | 000–010 |
+| 1 | phase-1-llm-apps | 011–019 |
+| 2 | phase-2-data-platform | 020–035 |
+| 3 | phase-3-text-to-sql | 036–045 |
+| 4 | phase-4-retrieval | 046–058 |
+| 5 | phase-5-agent-engineering | 059–072 |
+| 6 | phase-6-streaming | 073–081 |
+| 7 | phase-7-production | 082–093 |
+| 8 | phase-8-fine-tuning | 094–103 |
+| 9 | phase-9-flywheel-and-capstone | 104–111 |
